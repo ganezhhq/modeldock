@@ -1,0 +1,63 @@
+services:
+  proxy:
+    image: caddy:2-alpine
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+    restart: unless-stopped
+  web:
+    build:
+      context: .
+      dockerfile: deploy/web.Dockerfile
+    network_mode: service:proxy
+    depends_on: [proxy]
+    restart: unless-stopped
+  api:
+    build:
+      context: .
+      dockerfile: deploy/backend.Dockerfile
+    network_mode: service:proxy
+    depends_on:
+      proxy: {condition: service_started}
+      broker: {condition: service_healthy}
+    environment: &application
+      MODELDOCK_DATA_DIR: /var/lib/modeldock
+      MODELDOCK_BROKER_URL: amqp://modeldock:local-worker@broker:5672//
+      MODELDOCK_OLLAMA_URL: http://host.docker.internal:11434
+      MODELDOCK_COMPATIBLE_URL: http://host.docker.internal:1234/v1
+      MODELDOCK_QDRANT_URL: http://vectors:6333
+    volumes: [metadata:/var/lib/modeldock]
+    restart: unless-stopped
+  worker:
+    build:
+      context: .
+      dockerfile: deploy/backend.Dockerfile
+    command: ["celery","-A","modeldock.jobs:queue","worker","--pool=solo","--concurrency=1","--loglevel=WARNING"]
+    environment: *application
+    volumes: [metadata:/var/lib/modeldock]
+    depends_on:
+      broker: {condition: service_healthy}
+    restart: unless-stopped
+  broker:
+    image: rabbitmq:4-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: modeldock
+      RABBITMQ_DEFAULT_PASS: local-worker
+    volumes: [broker:/var/lib/rabbitmq]
+    healthcheck:
+      test: ["CMD","rabbitmq-diagnostics","-q","ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+  vectors:
+    image: qdrant/qdrant:v1.16.3
+    profiles: [vectors]
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+    volumes: [vectors:/qdrant/storage]
+volumes:
+  metadata:
+  broker:
+  vectors:

@@ -1,0 +1,17 @@
+{
+  "name": "modeldock",
+  "private": true,
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run build -w apps/web",
+    "dev:lite": "concurrently --kill-others --names api,web \"node scripts/api.mjs\" \"npm run dev -w apps/web\""
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "concurrently": "10.1.0",
+    "prettier": "3.10.1"
+  }
+}

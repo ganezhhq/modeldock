@@ -1,0 +1,22 @@
+.venv/
+.modeldock/
+node_modules/
+.next/
+__pycache__/
+*.tsbuildinfo
+
+# Local runtime files
+.ruff_cache/
+.pytest_cache/
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.log
+credentials.key
+database.key
+next-env.d.ts

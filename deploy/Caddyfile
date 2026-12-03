@@ -1,0 +1,15 @@
+:8080 {
+    @unexpected not host localhost 127.0.0.1
+    respond @unexpected 403
+    handle /api/v1/* {
+        request_body {
+            max_size 5MB
+        }
+        reverse_proxy 127.0.0.1:8000 {
+            flush_interval -1
+        }
+    }
+    handle {
+        reverse_proxy 127.0.0.1:3000
+    }
+}
