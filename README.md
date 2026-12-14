@@ -1,6 +1,24 @@
-# ModelDock
+<p align="center">
+  <img src="docs/readme/mark.png" alt="" width="84">
+</p>
 
-ModelDock is a self-hosted workspace for chatting with local and remote models, asking questions about documents, managing vectors, and preparing fine-tuning runs. It runs locally by default and supports Ollama, OpenAI-compatible inference endpoints, and Qdrant.
+<h1 align="center">ModelDock</h1>
+
+<p align="center">A self-hosted workspace for model chat, document Q&amp;A, vectors, and fine-tuning.</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/hosting-self--hosted-7857df" alt="hosting self-hosted">
+  <img src="https://img.shields.io/badge/frontend-TypeScript-4e74d6" alt="frontend TypeScript">
+  <img src="https://img.shields.io/badge/backend-Python-4e74d6" alt="backend Python">
+</p>
+
+<p align="center"><strong><a href="#quick-start">Get started</a> &nbsp;·&nbsp; <a href="#docker-compose">Docker Compose</a></strong></p>
+
+<p align="center">
+  <img src="docs/readme/overview.png" alt="ModelDock connects to model servers for chat and document Q&amp;A and supports Qdrant for vector storage" width="840">
+</p>
+
+ModelDock runs locally by default and supports Ollama, OpenAI-compatible inference endpoints, and Qdrant.
 
 ## Quick start
 
